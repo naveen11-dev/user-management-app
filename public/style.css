@@ -1,49 +1,217 @@
 
+/* ===== GLOBAL USER MANAGEMENT DESIGN ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #f8fafc;
+    background:
+        radial-gradient(circle at top left, #263b75, transparent 40%),
+        radial-gradient(circle at bottom right, #40215e, transparent 40%),
+        #080d1c;
+}
+
+/* ===== MAIN CONTAINER ===== */
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 35px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+}
+
+/* ===== HEADINGS ===== */
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #818cf8, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    margin: 30px 0 20px;
+    color: #e2e8f0;
+    font-size: 22px;
+}
+
+/* ===== FORM ===== */
+
+#userForm {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+#userForm input {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px;
+    border: 1px solid #34415d;
+    border-radius: 12px;
+    background: #111a2e;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#userForm input::placeholder {
+    color: #8290aa;
+}
+
+#userForm input:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px #818cf833;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#submitBtn {
+    background: linear-gradient(135deg, #647cff, #a855f7);
+}
+
+#submitBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #647cff55;
+}
+
+/* ===== USER CARD ===== */
+
 .user {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    padding: 15px;
-    margin-bottom: 12px;
-    background: #f8fafc;
-    border-radius: 8px;
+    flex-wrap: wrap;
+    padding: 20px;
+    margin-bottom: 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 15px;
+    transition: 0.3s ease;
 }
+
+.user:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.1);
+    border-color: #818cf866;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.user h3 {
+    color: #f1f5f9;
+    margin-bottom: 7px;
+}
+
+.user p {
+    color: #aab4cc;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* ===== ACTION BUTTONS ===== */
 
 .actions {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .edit {
-    background: #16a34a;
+    background: linear-gradient(135deg, #059669, #10b981);
 }
 
 .delete {
-    background: #dc2626;
+    background: linear-gradient(135deg, #dc2626, #f43f5e);
 }
 
 .cancel {
-    background: #64748b;
+    background: #475569;
 }
 
-.user p {
-    color: #64748b;
+.edit:hover,
+.delete:hover,
+.cancel:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
 }
 
-button {
-    cursor: pointer;
-}
+/* ===== ADMIN LINK ===== */
+
 .admin-link {
     display: inline-block;
-    padding: 10px 18px;
-    background-color: #1e293b;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #647cff, #a855f7);
     color: white;
     text-decoration: none;
-    border-radius: 6px;
+    border-radius: 10px;
     margin: 10px;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
 .admin-link:hover {
-    background-color: #334155;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #647cff55;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 22px 16px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    #userForm {
+        flex-direction: column;
+    }
+
+    #userForm input,
+    #submitBtn {
+        width: 100%;
+    }
+
+    .user {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .actions {
+        width: 100%;
+    }
 }
