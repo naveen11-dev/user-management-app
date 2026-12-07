@@ -12,25 +12,18 @@ let users = [];
 async function loadUsers() {
     try {
         const response = await fetch(API_URL);
+        if (!response.ok) throw new Error("API error");
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch users");
-        }
+       const data = await response.json();
+users = data.users || [];
 
-        users = await response.json();
-
-        displayUsers(users);
-        totalUsers.textContent = users.length;
+displayUsers(users);
+totalUsers.textContent = users.length;
 
     } catch (error) {
         console.error(error);
-
         userTable.innerHTML = `
-            <tr>
-                <td colspan="4">
-                    Unable to load users. Check your server and API.
-                </td>
-            </tr>
+            <tr><td colspan="4">Unable to load users.</td></tr>
         `;
     }
 }
