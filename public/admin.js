@@ -10,29 +10,37 @@ let users = [];
 
 // Get users from backend
 async function loadUsers() {
-    if (response.status === 401) {
-    window.location.href = "/login.html";
-    return;
-}
     try {
-        const response = await fetch(API_URL);
-        if (!response.ok) throw new Error("API error");
+        const response = await fetch(API_URL, {
+            credentials: "include"
+        });
 
-       const data = await response.json();
-users = data.users || [];
+        if (response.status === 401) {
+            window.location.href = "/login.html";
+            return;
+        }
 
-displayUsers(users);
-totalUsers.textContent = users.length;
+        if (!response.ok) {
+            throw new Error("API error");
+        }
+
+        const data = await response.json();
+        users = data.users || [];
+
+        displayUsers(users);
+        totalUsers.textContent = users.length;
 
     } catch (error) {
-        console.error(error);
+        console.error("Load users error:", error);
         userTable.innerHTML = `
-            <tr><td colspan="4">Unable to load users.</td></tr>
+            <tr>
+                <td colspan="4">Unable to load users.</td>
+            </tr>
         `;
     }
 }
 
-// Display users in table
+// Display users
 function displayUsers(userList) {
     userTable.innerHTML = "";
 
@@ -62,7 +70,9 @@ function displayUsers(userList) {
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
         editButton.className = "edit-btn";
-        editButton.addEventListener("click", () => editUser(user));
+        editButton.addEventListener("click", () => {
+            editUser(user);
+        });
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
@@ -72,14 +82,13 @@ function displayUsers(userList) {
         });
 
         actionCell.append(editButton, deleteButton);
-
         row.append(idCell, nameCell, emailCell, actionCell);
 
         userTable.appendChild(row);
     });
 }
 
-// Open modal to add user
+// Open add-user modal
 document.getElementById("addUserBtn").addEventListener("click", () => {
     userForm.reset();
 
@@ -91,7 +100,9 @@ document.getElementById("addUserBtn").addEventListener("click", () => {
 
 // Edit user
 function editUser(user) {
-    document.getElementById("userId").value = user._id || user.id;
+    document.getElementById("userId").value =
+        user._id || user.id;
+
     document.getElementById("name").value = user.name;
     document.getElementById("email").value = user.email;
 
@@ -107,23 +118,40 @@ userForm.addEventListener("submit", async (event) => {
     const id = document.getElementById("userId").value;
 
     const userData = {
-        name: document.getElementById("name").value,
-        email: document.getElementById("email").value
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim()
     };
 
+    if (!userData.name || !userData.email) {
+        alert("Please fill in all fields.");
+        return;
+    }
+
     try {
-        const url = id ? `${API_URL}/${id}` : API_URL;
+        const url = id
+            ? `${API_URL}/${encodeURIComponent(id)}`
+            : API_URL;
 
         const response = await fetch(url, {
             method: id ? "PUT" : "POST",
+            credentials: "include",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify(userData)
         });
 
+        const result = await response.json().catch(() => ({}));
+
+        if (response.status === 401) {
+            window.location.href = "/login.html";
+            return;
+        }
+
         if (!response.ok) {
-            throw new Error("Unable to save user");
+            throw new Error(
+                result.message || result.error || "Unable to save user"
+            );
         }
 
         userModal.style.display = "none";
@@ -134,8 +162,8 @@ userForm.addEventListener("submit", async (event) => {
         alert("User saved successfully!");
 
     } catch (error) {
-        console.error(error);
-        alert("Error saving user. Check your API.");
+        console.error("Save user error:", error);
+        alert(error.message || "Error saving user. Check your API.");
     }
 });
 
@@ -146,9 +174,18 @@ async function deleteUser(id) {
     }
 
     try {
-        const response = await fetch(`${API_URL}/${id}`, {
-            method: "DELETE"
-        });
+        const response = await fetch(
+            `${API_URL}/${encodeURIComponent(id)}`,
+            {
+                method: "DELETE",
+                credentials: "include"
+            }
+        );
+
+        if (response.status === 401) {
+            window.location.href = "/login.html";
+            return;
+        }
 
         if (!response.ok) {
             throw new Error("Unable to delete user");
@@ -159,7 +196,7 @@ async function deleteUser(id) {
         alert("User deleted successfully!");
 
     } catch (error) {
-        console.error(error);
+        console.error("Delete user error:", error);
         alert("Error deleting user.");
     }
 }
@@ -176,18 +213,19 @@ document.getElementById("searchInput").addEventListener("input", (event) => {
     displayUsers(filteredUsers);
 });
 
-// Close modal
+// Cancel modal
 document.getElementById("cancelBtn").addEventListener("click", () => {
     userModal.style.display = "none";
 });
 
+// Close modal when clicking outside
 userModal.addEventListener("click", (event) => {
     if (event.target === userModal) {
         userModal.style.display = "none";
     }
 });
 
-/// Logout
+// Logout
 document.getElementById("logoutBtn").addEventListener("click", async () => {
     try {
         const response = await fetch("/api/auth/logout", {
@@ -202,8 +240,10 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
         window.location.href = "/login.html";
 
     } catch (error) {
+        console.error("Logout error:", error);
         alert("Unable to log out. Please try again.");
     }
 });
+
 // Load users when page opens
 loadUsers();
