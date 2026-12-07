@@ -10,6 +10,10 @@ let users = [];
 
 // Get users from backend
 async function loadUsers() {
+    if (response.status === 401) {
+    window.location.href = "/login.html";
+    return;
+}
     try {
         const response = await fetch(API_URL);
         if (!response.ok) throw new Error("API error");
@@ -183,10 +187,23 @@ userModal.addEventListener("click", (event) => {
     }
 });
 
-// Logout placeholder
-document.getElementById("logoutBtn").addEventListener("click", () => {
-    alert("Admin authentication has not been implemented yet.");
-});
+/// Logout
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+    try {
+        const response = await fetch("/api/auth/logout", {
+            method: "POST",
+            credentials: "include"
+        });
 
+        if (!response.ok) {
+            throw new Error("Logout failed");
+        }
+
+        window.location.href = "/login.html";
+
+    } catch (error) {
+        alert("Unable to log out. Please try again.");
+    }
+});
 // Load users when page opens
 loadUsers();
