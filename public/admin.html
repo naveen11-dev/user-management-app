@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>AdminPanel</h2>
+        <nav>
+            <a href="admin.html" class="active">Dashboard</a>
+            <a href="index.html">User Management</a>
+        </nav>
+        <button id="logoutBtn">Logout</button>
+    </div>
+
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your admin panel</p>
+            </div>
+            <div class="admin-profile">Admin</div>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <p id="totalUsers">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Dashboard</h3>
+                <p>Overview</p>
+            </div>
+            <div class="stat-card">
+                <h3>System Status</h3>
+                <p>Active</p>
+            </div>
+        </section>
+
+        <section class="users-section">
+            <div class="section-header">
+                <h2>User Management</h2>
+                <button id="addUserBtn">+ Add User</button>
+            </div>
+
+            <input type="text" id="searchInput"
+                placeholder="Search users...">
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTable">
+                        <tr>
+                            <td colspan="4">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Add User</h2>
+
+            <form id="userForm">
+                <input type="hidden" id="userId">
+
+                <input type="text" id="name"
+                    placeholder="Enter name" required>
+
+                <input type="email" id="email"
+                    placeholder="Enter email" required>
+
+                <div class="modal-actions">
+                    <button type="submit">Save User</button>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

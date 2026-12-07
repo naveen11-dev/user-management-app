@@ -34,3 +34,16 @@
 button {
     cursor: pointer;
 }
+.admin-link {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #1e293b;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 10px;
+}
+
+.admin-link:hover {
+    background-color: #334155;
+}
