@@ -1,0 +1,36 @@
+
+.user {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.edit {
+    background: #16a34a;
+}
+
+.delete {
+    background: #dc2626;
+}
+
+.cancel {
+    background: #64748b;
+}
+
+.user p {
+    color: #64748b;
+}
+
+button {
+    cursor: pointer;
+}
